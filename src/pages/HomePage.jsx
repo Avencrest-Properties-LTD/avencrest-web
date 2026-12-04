@@ -1,4 +1,9 @@
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, EffectFade } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
 import {
   Award,
   Building2,
@@ -33,6 +38,16 @@ const VALUE_ICONS = {
 };
 
 export default function HomePage() {
+  const defaultServiceIndex = Math.max(
+    0,
+    SERVICES_LIST.findIndex((s) => s.featured),
+  );
+  const [activeServiceIndex, setActiveServiceIndex] = useState(defaultServiceIndex);
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   return (
     <>
       <Helmet>
@@ -45,18 +60,40 @@ export default function HomePage() {
 
       {/* 1. Hero Section */}
       <section className="relative flex min-h-[580px] items-center overflow-hidden bg-primary text-white lg:min-h-[680px]">
-        <img
-          src={HERO_DATA.image}
-          alt={HERO_DATA.imageAlt}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+        <Swiper
+          modules={[Autoplay, EffectFade]}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          loop
+          speed={2000}
+          allowTouchMove={false}
+          autoplay={
+            prefersReducedMotion
+              ? false
+              : { delay: 2000, disableOnInteraction: false }
+          }
+          aria-hidden="true"
+          className="pointer-events-none !absolute inset-0 z-0 h-full w-full"
+        >
+          {HERO_DATA.images.map((slide, idx) => (
+            <SwiperSlide key={slide.alt} className="h-full w-full">
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                className="h-full w-full object-cover object-center"
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-[1] bg-gradient-to-r from-[#061612]/80 via-[#061612]/55 to-[#061612]/25"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#061612]/80 via-[#061612]/55 to-[#061612]/25"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/50 to-transparent"
+          className="absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-t from-black/50 to-transparent"
         />
 
         <Container className="relative z-10 py-20 lg:py-28">
@@ -86,12 +123,13 @@ export default function HomePage() {
       </section>
 
       {/* 2. Trust / Metrics Strip */}
-      <section className="border-b border-primary/10 bg-[#F7F6F2] py-8">
+      <section data-reveal-section className="border-b border-primary/10 bg-[#F7F6F2] py-8">
         <Container>
           <div className="grid grid-cols-1 divide-y divide-primary/10 text-center md:grid-cols-3 md:divide-x md:divide-y-0 md:text-left">
             {TRUST_STATS.map((stat, idx) => (
               <div
                 key={stat.label}
+                data-reveal-item
                 className={`flex flex-col items-center justify-center py-4 md:flex-row md:justify-start md:gap-4 md:py-1 ${
                   idx > 0 ? 'md:pl-10' : ''
                 }`}
@@ -108,10 +146,10 @@ export default function HomePage() {
       </section>
 
       {/* 3. About / Philosophy */}
-      <section className="bg-white py-20 lg:py-28">
+      <section data-reveal-section className="bg-white py-20 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
+            <div data-reveal-item className="lg:col-span-6">
               <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
                 {ABOUT_DATA.eyebrow}
               </p>
@@ -134,7 +172,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div data-reveal-item className="lg:col-span-6">
               <div className="overflow-hidden rounded-md bg-surface shadow-soft">
                 <img
                   src={ABOUT_DATA.image}
@@ -148,30 +186,38 @@ export default function HomePage() {
       </section>
 
       {/* 4. Services ("One partner. Every stage covered.") */}
-      <section className="bg-[#F7F6F2] py-20 lg:py-28">
+      <section data-reveal-section className="cursor-pointer bg-[#F7F6F2] py-20 lg:py-28">
         <Container>
-          <SectionHeader
-            eyebrow="OUR SERVICES"
-            title={
-              <>
-                One partner.
-                <br />
-                Every stage covered.
-              </>
-            }
-            description="From initial feasibility to final key handover, our integrated team guides every milestone."
-          />
+          <div data-reveal-item>
+            <SectionHeader
+              eyebrow="OUR SERVICES"
+              title={
+                <>
+                  One partner.
+                  <br />
+                  Every stage covered.
+                </>
+              }
+              description="From initial feasibility to final key handover, our integrated team guides every milestone."
+            />
+          </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div
+            onMouseLeave={() => setActiveServiceIndex(defaultServiceIndex)}
+            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5"
+          >
             {SERVICES_LIST.map((service, index) => {
               const Icon = SERVICE_ICONS[index] ?? Building2;
-              const isFeatured = service.featured;
+              const isActive = activeServiceIndex === index;
 
               return (
                 <article
                   key={service.number}
-                  className={`flex flex-col justify-between rounded-md p-6 transition-shadow duration-200 ${
-                    isFeatured
+                  data-reveal-item
+                  onMouseEnter={() => setActiveServiceIndex(index)}
+                  onFocus={() => setActiveServiceIndex(index)}
+                  className={`flex flex-col justify-between rounded-md p-6 transition-all duration-300 ${
+                    isActive
                       ? 'bg-primary text-white shadow-soft'
                       : 'border border-primary/10 bg-white text-ink hover:shadow-soft'
                   }`}
@@ -179,13 +225,15 @@ export default function HomePage() {
                   <div>
                     <div className="mb-6 flex items-center justify-between">
                       <Icon
-                        className={`h-5 w-5 ${isFeatured ? 'text-secondary' : 'text-primary'}`}
+                        className={`h-5 w-5 transition-colors duration-300 ${
+                          isActive ? 'text-secondary' : 'text-primary'
+                        }`}
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
                       <span
-                        className={`text-[11px] font-medium ${
-                          isFeatured ? 'text-white/50' : 'text-muted/70'
+                        className={`text-[11px] font-medium transition-colors duration-300 ${
+                          isActive ? 'text-white/50' : 'text-muted/70'
                         }`}
                       >
                         {service.number}
@@ -194,8 +242,8 @@ export default function HomePage() {
 
                     <h3 className="text-lg font-medium leading-snug">{service.title}</h3>
                     <p
-                      className={`mt-3 text-xs leading-relaxed ${
-                        isFeatured ? 'text-white/80' : 'text-muted'
+                      className={`mt-3 text-xs leading-relaxed transition-colors duration-300 ${
+                        isActive ? 'text-white/80' : 'text-muted'
                       }`}
                     >
                       {service.description}
@@ -204,7 +252,7 @@ export default function HomePage() {
 
                   <div className="mt-8">
                     <Button
-                      variant={isFeatured ? 'ghost-light' : 'ghost'}
+                      variant={isActive ? 'ghost-light' : 'ghost'}
                       size="tiny"
                       to={service.to}
                     >
@@ -219,21 +267,23 @@ export default function HomePage() {
       </section>
 
       {/* 5. Featured Projects ("A vision, made real.") */}
-      <section className="bg-white py-20 lg:py-28">
+      <section data-reveal-section className="bg-white py-20 lg:py-28">
         <Container>
-          <SectionHeader
-            eyebrow="FEATURED DEVELOPMENTS"
-            title="A vision, made real."
-            action={
-              <Button variant="ghost" size="compact" to="/projects">
-                Explore our projects
-              </Button>
-            }
-          />
+          <div data-reveal-item>
+            <SectionHeader
+              eyebrow="FEATURED DEVELOPMENTS"
+              title="A vision, made real."
+              action={
+                <Button variant="ghost" size="compact" to="/projects">
+                  Explore our projects
+                </Button>
+              }
+            />
+          </div>
 
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-12">
             {FEATURED_PROJECTS.map((project) => (
-              <article key={project.id} className="group">
+              <article key={project.id} data-reveal-item className="group">
                 <div className="overflow-hidden rounded-sm bg-surface">
                   <img
                     src={project.image}
@@ -260,18 +310,20 @@ export default function HomePage() {
       </section>
 
       {/* 6. Core Values ("Excellence is not an extra. It is our foundation.") */}
-      <section className="bg-[#F7F6F2] pb-16 pt-20 lg:pb-24 lg:pt-28">
+      <section data-reveal-section className=" cursor-pointer bg-[#F7F6F2] pb-16 pt-20 lg:pb-24 lg:pt-28">
         <Container>
-          <SectionHeader
-            eyebrow="OUR CORE VALUES"
-            title={
-              <>
-                Excellence is not an extra.
-                <br />
-                It is our foundation.
-              </>
-            }
-          />
+          <div data-reveal-item>
+            <SectionHeader
+              eyebrow="OUR CORE VALUES"
+              title={
+                <>
+                  Excellence is not an extra.
+                  <br />
+                  It is our foundation.
+                </>
+              }
+            />
+          </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CORE_VALUES.map((item) => {
@@ -280,6 +332,7 @@ export default function HomePage() {
               return (
                 <article
                   key={item.key}
+                  data-reveal-item
                   className={`flex flex-col justify-between rounded-md p-6 ${item.cardClass}`}
                 >
                   <div className="mb-8 flex items-center justify-between">
@@ -303,22 +356,24 @@ export default function HomePage() {
       </section>
 
       {/* 7. Process ("A clear path. A considered outcome.") */}
-      <section className="border-t border-primary/10 bg-[#F7F6F2] py-20 lg:py-24">
+      <section data-reveal-section className="border-t border-primary/10 bg-[#F7F6F2] py-20 lg:py-24">
         <Container>
-          <SectionHeader
-            align="center"
-            title={
-              <>
-                A clear path.
-                <br />
-                A considered outcome.
-              </>
-            }
-          />
+          <div data-reveal-item>
+            <SectionHeader
+              align="center"
+              title={
+                <>
+                  A clear path.
+                  <br />
+                  A considered outcome.
+                </>
+              }
+            />
+          </div>
 
           <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {PROCESS_STEPS.map((step) => (
-              <div key={step.number} className="border-t border-primary/15 pt-5">
+              <div key={step.number} data-reveal-item className="border-t border-primary/15 pt-5">
                 <span className="text-[11px] font-medium tracking-[0.14em] text-secondary">
                   {step.number}
                 </span>
@@ -333,10 +388,18 @@ export default function HomePage() {
       </section>
 
       {/* 8. Client Testimonial Carousel */}
-      <TestimonialCarousel items={TESTIMONIALS} />
+      <div data-reveal-section>
+        <div data-reveal-item>
+          <TestimonialCarousel items={TESTIMONIALS} />
+        </div>
+      </div>
 
       {/* 9. Pre-Footer CTA */}
-      <PreFooterCta />
+      <div data-reveal-section>
+        <div data-reveal-item>
+          <PreFooterCta />
+        </div>
+      </div>
     </>
   );
 }

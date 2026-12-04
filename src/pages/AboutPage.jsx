@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Button, Container, SectionHeader } from '../components/ui';
 import { PreFooterCta } from '../components/sections';
+import TeamShowcase from '../components/sections/TeamShowcase';
 import heroImg from '../assets/images/properties/2storey building.jpg';
 
 /* ─── Data ─────────────────────────────────────────────── */
@@ -184,7 +185,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 3 ── Principles ("Principles that become practice.") */}
+      {/* 3 ── Meet Avencrest Team */}
+      {/* <TeamShowcase /> */}
+
+      {/* 4 ── Principles ("Principles that become practice.") */}
       <section className="bg-[#F7F6F2] py-20 lg:py-28">
         <Container>
           <SectionHeader
