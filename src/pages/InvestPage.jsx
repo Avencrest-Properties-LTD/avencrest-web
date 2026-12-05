@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button, Container } from '../components/ui';
 
 /* ─── Assets ─────────────────────────────────────────────── */
@@ -98,6 +98,33 @@ const INITIAL_FORM_STATE = {
   focus: '',
   message: '',
 };
+
+function FaqItem({ question, answer }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="border-b border-primary/10">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-secondary"
+        aria-expanded={open}
+      >
+        <h3 className="text-base font-medium text-ink sm:text-lg">{question}</h3>
+        {open ? (
+          <ChevronUp className="h-5 w-5 shrink-0 text-muted" />
+        ) : (
+          <ChevronDown className="h-5 w-5 shrink-0 text-muted" />
+        )}
+      </button>
+      {open && (
+        <div className="pb-6 pr-10">
+          <p className="text-sm leading-relaxed text-muted">{answer}</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /* ─── Page Component ─────────────────────────────────────── */
 export default function InvestPage() {
@@ -299,26 +326,22 @@ export default function InvestPage() {
       </section>
 
       {/* ── 6. A Few Things to Know ───────────────────────────── */}
-      <section className="bg-white py-16 lg:py-24">
-        <Container>
-          <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
-            A few things to know.
-          </h2>
 
-          <div className="divide-y divide-primary/10 border-b border-t border-primary/10">
-            {FAQS.map((faq) => (
-              <div key={faq.question} className="py-7">
-                <h3 className="mb-2 text-base font-medium text-ink sm:text-lg">
-                  {faq.question}
-                </h3>
-                <p className="max-w-3xl text-sm leading-relaxed text-muted">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <section className="bg-white py-16 lg:py-24">
+              <Container>
+                <div className="mx-auto max-w-3xl">
+                  <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
+                  A few things to know.
+                </h2>
+      
+                  <div className="divide-y divide-primary/10 border-t border-primary/10">
+                    {FAQS.map((faq) => (
+                      <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
+                    ))}
+                  </div>
+                </div>
+              </Container>
+            </section>
 
       {/* ── 7. Register Your Interest ─────────────────────────── */}
       <section id="register-interest" className="scroll-mt-24 bg-white pb-16 lg:pb-24">
