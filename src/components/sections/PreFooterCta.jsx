@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { subscribeNewsletter } from '../../services/newsletter';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
 
@@ -15,38 +16,34 @@ export default function PreFooterCta({
 }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
 
-  /*
-   * Newsletter API Payload Specification (for backend integration):
-   * Endpoint: POST /api/v1/newsletter
-   * Request Body (application/json):
-   * {
-   *   "email": "subscriber@example.com",
-   *   "source": "prefooter_cta",
-   *   "subscribedAt": "2026-12-04T19:30:00.000Z"
-   * }
-   * Success Response (201 Created):
-   * {
-   *   "success": true,
-   *   "id": "sub_01J...",
-   *   "email": "subscriber@example.com",
-   *   "status": "subscribed",
-   *   "message": "Subscribed to Avencrest updates."
-   * }
-   */
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     const trimmed = email.trim();
-    if (!trimmed) return;
+    if (!trimmed || submitting) return;
 
-    // Placeholder until POST /api/v1/newsletter is connected
-    console.log('Newsletter payload:', {
-      email: trimmed,
-      source: 'prefooter_cta',
-      subscribedAt: new Date().toISOString(),
-    });
-    setSubscribed(true);
-    setEmail('');
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      await subscribeNewsletter({
+        email: trimmed,
+        source: 'prefooter_cta',
+        subscribedAt: new Date().toISOString(),
+      });
+      setSubscribed(true);
+      setEmail('');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to subscribe right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -99,19 +96,33 @@ export default function PreFooterCta({
                     id="prefooter-newsletter-email"
                     type="email"
                     required
+                    disabled={submitting}
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
                     placeholder="Enter your email address"
-                    className="min-h-[46px] flex-1 border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-white focus:bg-white/15 focus:outline-none"
+                    aria-invalid={Boolean(error) || undefined}
+                    className="min-h-[46px] flex-1 border border-white/25 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-white focus:bg-white/15 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 bg-white px-6 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    disabled={submitting}
+                    className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 bg-white px-6 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    Join our newsletter
+                    {submitting ? 'Joining...' : 'Join our newsletter'}
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </form>
+              )}
+              {error && (
+                <p
+                  role="alert"
+                  className="mt-2.5 border border-red-300/40 bg-red-950/35 px-3 py-2 text-xs text-red-100"
+                >
+                  {error}
+                </p>
               )}
               <p className="mt-2.5 text-xs text-white/60">
                 We don&apos;t spam — only occasional project releases, works, and studio insights.
