@@ -4,3 +4,6 @@ dist
 .DS_Store
 coverage
 *.log
+report.md
+.env
+admin.md

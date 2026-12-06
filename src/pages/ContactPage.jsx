@@ -106,7 +106,7 @@ function TikTokIcon({ className }) {
 
 const SOCIAL_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/avencrestintegrated/', Icon: InstagramIcon },
-  { label: 'LinkedIn', href: 'https://linkedin.com', Icon: LinkedInIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/avencrest-integrated-limited-639440454/', Icon: LinkedInIcon },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596527733211', Icon: FacebookIcon },
   { label: 'X (Twitter)', href: 'https://x.com/avencrest_prop', Icon: XIcon },
   { label: 'TikTok', href: 'https://www.tiktok.com/@avencrestproperties', Icon: TikTokIcon },

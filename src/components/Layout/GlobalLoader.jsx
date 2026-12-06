@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import BuildingLoader from '../ui/BuildingLoader';
 import useLoadingStore from '../../store/useLoadingStore';
 
-const LOADER_MS = 1250;
+const LOADER_MS = 500;
 const SESSION_KEY = 'av_initial_loaded';
 
 /**

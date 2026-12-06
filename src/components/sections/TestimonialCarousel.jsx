@@ -1,56 +1,104 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
+import 'swiper/css';
 import Container from '../ui/Container';
+
+/*
+ * NOTE: Currently receives static `items` from `homeData.js`.
+ * In production, fetch from `GET /api/v1/testimonials?isPublished=true`
+ * Payload shape per item:
+ * {
+ *   id: string,
+ *   quote: string,
+ *   name: string,
+ *   role: string,
+ *   initials: string,
+ *   avatarUrl?: string,
+ *   project: string,
+ *   order: number,
+ *   isPublished: boolean
+ * }
+ */
 
 /**
  * Interactive testimonial slider matching the editorial quote + client portrait layout.
  */
-export default function TestimonialCarousel({ items }) {
+export default function TestimonialCarousel({ items = [] }) {
+  const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = items[activeIndex];
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? items.length - 1 : prev - 1));
-  };
+  if (!items.length) return null;
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev === items.length - 1 ? 0 : prev + 1));
-  };
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <section className="bg-white py-20 lg:py-28">
       <Container>
         <div className="mx-auto max-w-4xl">
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-            {/* Client avatar — top centered on mobile, right column on desktop */}
-            <div className="flex flex-col items-center text-center md:order-last md:col-span-4">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-secondary/70 bg-primary/10 font-display text-xl font-semibold text-primary shadow-soft sm:h-24 sm:w-24">
-                {current.initials}
-              </div>
-              <p className="mt-4 text-sm font-medium text-ink">{current.name}</p>
-              <p className="mt-0.5 text-xs text-muted">{current.role}</p>
-            </div>
+          <Swiper
+            modules={[Autoplay]}
+            loop={items.length > 1}
+            speed={650}
+            spaceBetween={32}
+            autoplay={
+              prefersReducedMotion || items.length <= 1
+                ? false
+                : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+            }
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+          >
+            {items.map((item) => (
+              <SwiperSlide key={item.name}>
+                <div>
+                  <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
+                    {/* Client avatar — top centered on mobile, right column on desktop */}
+                    <div className="flex flex-col items-center text-center md:order-last md:col-span-4">
+                      {item.avatarUrl ? (
+                        <img
+                          src={item.avatarUrl}
+                          alt={item.name}
+                          className="h-20 w-20 rounded-full border-2 border-secondary/70 object-cover shadow-soft sm:h-24 sm:w-24"
+                        />
+                      ) : (
+                        <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-secondary/70 bg-primary/10 font-display text-xl font-semibold text-primary shadow-soft sm:h-24 sm:w-24">
+                          {item.initials}
+                        </div>
+                      )}
+                      <p className="mt-4 text-sm font-medium text-ink">{item.name}</p>
+                      <p className="mt-0.5 text-xs text-muted">{item.role}</p>
+                    </div>
 
-            {/* Quote */}
-            <div className="md:col-span-8">
-              <span
-                aria-hidden="true"
-                className="mb-3 block font-display text-4xl leading-none text-secondary"
-              >
-                &ldquo;
-              </span>
-              <blockquote className="font-display text-xl italic leading-relaxed text-ink sm:text-2xl lg:text-[26px]">
-                {current.quote}
-              </blockquote>
-            </div>
-          </div>
+                    {/* Quote */}
+                    <div className="md:col-span-8">
+                      <span
+                        aria-hidden="true"
+                        className="mb-3 block font-display text-4xl leading-none text-secondary"
+                      >
+                        &ldquo;
+                      </span>
+                      <blockquote className="font-display text-xl italic leading-relaxed text-ink sm:text-2xl lg:text-[26px]">
+                        {item.quote}
+                      </blockquote>
+                    </div>
+                  </div>
 
-          {/* Project tag pill */}
-          <div className="mt-8 flex justify-center md:justify-start">
-            <span className="inline-flex items-center rounded-full bg-[#F7F6F2] px-4 py-1.5 text-xs text-muted">
-              Project Delivered &middot; {current.project}
-            </span>
-          </div>
+                  {/* Project tag pill */}
+                  <div className="mt-8 flex justify-center md:justify-start">
+                    <span className="inline-flex items-center rounded-full bg-[#F7F6F2] px-4 py-1.5 text-xs text-muted">
+                      Project Delivered &middot; {item.project}
+                    </span>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
 
           {/* Controls */}
           <div className="mt-8 flex items-center justify-between border-t border-primary/10 pt-6">
@@ -59,7 +107,7 @@ export default function TestimonialCarousel({ items }) {
                 <button
                   key={item.name}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => swiperRef.current?.slideToLoop(idx)}
                   aria-label={`View testimonial ${idx + 1}`}
                   className={`h-2 rounded-full transition-all duration-200 ${
                     idx === activeIndex ? 'w-6 bg-primary' : 'w-2 bg-primary/20 hover:bg-primary/40'
@@ -71,7 +119,7 @@ export default function TestimonialCarousel({ items }) {
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={handlePrev}
+                onClick={() => swiperRef.current?.slidePrev()}
                 aria-label="Previous testimonial"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-primary/15 bg-white text-primary transition-colors hover:bg-surface"
               >
@@ -79,7 +127,7 @@ export default function TestimonialCarousel({ items }) {
               </button>
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={() => swiperRef.current?.slideNext()}
                 aria-label="Next testimonial"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-white transition-colors hover:bg-[#002f28]"
               >

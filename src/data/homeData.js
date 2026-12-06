@@ -1,6 +1,7 @@
 import heroResidenceImg from '../assets/images/properties/palm dulex.jpg';
+import heroFacadeImg from '../assets/images/properties/2storey building.jpg';
+import heroModernDuplexImg from '../assets/images/properties/duplexwth 2cars.jpg';
 import aboutBuildingImg from '../assets/images/properties/2story 2.jpg';
-import ikoyiResidenceImg from '../assets/images/properties/palm dulex.jpg';
 import viRetreatImg from '../assets/images/properties/white glass duplex.jpg';
 
 export const HERO_DATA = {
@@ -9,8 +10,24 @@ export const HERO_DATA = {
   titleLine2: 'Elevating lives.',
   subtitle:
     'Thoughtful property development and construction across Nigeria—crafted with clarity, precision, and enduring value.',
-  image: heroResidenceImg,
-  imageAlt: 'Modern tropical residence designed and built by Avencrest',
+  images: [
+    {
+      src: heroResidenceImg,
+      alt: 'Modern tropical residence designed and built by Avencrest',
+    },
+    {
+      src: viRetreatImg,
+      alt: 'Contemporary white glass duplex with landscaped courtyard',
+    },
+    {
+      src: heroFacadeImg,
+      alt: 'Two-storey residential architecture with warm timber louvers',
+    },
+    {
+      src: heroModernDuplexImg,
+      alt: 'Modern residential duplex facade with stone and timber detailing',
+    },
+  ],
 };
 
 export const TRUST_STATS = [
@@ -82,7 +99,7 @@ export const FEATURED_PROJECTS = [
     location: 'IKOYI, LAGOS · RESIDENTIAL',
     title: 'The Ikoyi Residence',
     summary: 'Contemporary tropical residence featuring timber louvers and expansive glazing.',
-    image: ikoyiResidenceImg,
+    image: heroResidenceImg,
     imageAlt: 'The Ikoyi Residence exterior with palm trees and louvers',
     to: '/projects',
   },
@@ -167,6 +184,27 @@ export const PROCESS_STEPS = [
   },
 ];
 
+/*
+ * NOTE: Static fallback data — will be fetched from the backend API in production.
+ * Endpoint: GET /api/v1/testimonials?isPublished=true
+ * Expected Payload:
+ * {
+ *   "success": true,
+ *   "data": [
+ *     {
+ *       "id": "test_01",
+ *       "quote": "A shared vision. Clear communication. A result that feels considered in every detail.",
+ *       "name": "Tunde Adeyemi",
+ *       "role": "Private Client · Ikoyi",
+ *       "initials": "TA",
+ *       "avatarUrl": "https://cdn.avencrest.com/testimonials/tunde.webp", // optional
+ *       "project": "The Ikoyi Residence",
+ *       "order": 1,
+ *       "isPublished": true
+ *     }
+ *   ]
+ * }
+ */
 export const TESTIMONIALS = [
   {
     quote:
