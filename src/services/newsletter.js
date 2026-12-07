@@ -56,5 +56,8 @@ export async function subscribeNewsletter({
     );
   }
 
-  return data;
+  return {
+    data,
+    alreadySubscribed: response.status === 200,
+  };
 }

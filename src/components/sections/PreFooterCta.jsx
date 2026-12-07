@@ -16,6 +16,7 @@ export default function PreFooterCta({
 }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [alreadySubscribed, setAlreadySubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
@@ -25,14 +26,19 @@ export default function PreFooterCta({
     if (!trimmed || submitting) return;
 
     setError(null);
+    setAlreadySubscribed(false);
     setSubmitting(true);
 
     try {
-      await subscribeNewsletter({
+      const result = await subscribeNewsletter({
         email: trimmed,
         source: 'prefooter_cta',
         subscribedAt: new Date().toISOString(),
       });
+      if (result.alreadySubscribed) {
+        setAlreadySubscribed(true);
+        return;
+      }
       setSubscribed(true);
       setEmail('');
     } catch (err) {
@@ -96,10 +102,13 @@ export default function PreFooterCta({
                     id="prefooter-newsletter-email"
                     type="email"
                     required
+                    maxLength={254}
+                    autoComplete="email"
                     disabled={submitting}
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
+                      setAlreadySubscribed(false);
                       if (error) setError(null);
                     }}
                     placeholder="Enter your email address"
@@ -115,6 +124,15 @@ export default function PreFooterCta({
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </form>
+              )}
+              {alreadySubscribed && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="mt-2.5 border border-white/20 bg-white/10 px-3 py-2 text-xs text-white"
+                >
+                  This email is already in our mailing list.
+                </p>
               )}
               {error && (
                 <p
