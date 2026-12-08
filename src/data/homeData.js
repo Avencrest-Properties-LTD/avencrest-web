@@ -36,6 +36,33 @@ export const TRUST_STATS = [
   { value: '100% Turnkey', label: 'Integrated Delivery' },
 ];
 
+export const PARTNERS = [
+  {
+    name: 'Northline Studio',
+    mark: 'NS',
+    focus: 'Architecture & design',
+    description:
+      'A sample design collaborator bringing considered concepts and practical detailing to every brief.',
+    website: 'https://example.com/northline-studio',
+  },
+  {
+    name: 'Form & Field Engineering',
+    mark: 'F&F',
+    focus: 'Engineering',
+    description:
+      'A sample engineering collaborator focused on coordinated planning and dependable technical delivery.',
+    website: 'https://example.com/form-and-field',
+  },
+  {
+    name: 'Groundwork Development Group',
+    mark: 'GDG',
+    focus: 'Development',
+    description:
+      'A sample development collaborator aligned around thoughtful places and long-term value.',
+    website: 'https://example.com/groundwork',
+  },
+];
+
 export const ABOUT_DATA = {
   eyebrow: 'ABOUT AVENCREST',
   titleLine1: 'Thoughtful spaces.',

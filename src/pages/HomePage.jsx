@@ -16,13 +16,14 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Button, Container, SectionHeader } from '../components/ui';
-import { PreFooterCta, TestimonialCarousel } from '../components/sections';
+import { PartnerCarousel, PreFooterCta, TestimonialCarousel } from '../components/sections';
 import {
   ABOUT_DATA,
   CORE_VALUES,
   FEATURED_PROJECTS,
   HERO_DATA,
   PROCESS_STEPS,
+  PARTNERS,
   SERVICES_LIST,
   TESTIMONIALS,
   TRUST_STATS,
@@ -145,7 +146,14 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 3. About / Philosophy */}
+      {/* 3. Partner Carousel */}
+      <div data-reveal-section>
+        <div data-reveal-item>
+          <PartnerCarousel items={PARTNERS} />
+        </div>
+      </div>
+
+      {/* 4. About / Philosophy */}
       <section data-reveal-section className="bg-white py-20 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -185,7 +193,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 4. Services ("One partner. Every stage covered.") */}
+      {/* 5. Services ("One partner. Every stage covered.") */}
       <section data-reveal-section className="cursor-pointer bg-[#F7F6F2] py-20 lg:py-28">
         <Container>
           <div data-reveal-item>
@@ -266,7 +274,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Featured Projects ("A vision, made real.") */}
+      {/* 6. Featured Projects ("A vision, made real.") */}
       <section data-reveal-section className="bg-white py-20 lg:py-28">
         <Container>
           <div data-reveal-item>
@@ -309,7 +317,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Core Values ("Excellence is not an extra. It is our foundation.") */}
+      {/* 7. Core Values ("Excellence is not an extra. It is our foundation.") */}
       <section data-reveal-section className=" cursor-pointer bg-[#F7F6F2] pb-16 pt-20 lg:pb-24 lg:pt-28">
         <Container>
           <div data-reveal-item>
@@ -355,7 +363,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Process ("A clear path. A considered outcome.") */}
+      {/* 8. Process ("A clear path. A considered outcome.") */}
       <section data-reveal-section className="border-t border-primary/10 bg-[#F7F6F2] py-20 lg:py-24">
         <Container>
           <div data-reveal-item>
@@ -387,17 +395,20 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 8. Client Testimonial Carousel */}
+      {/* 9. Client Testimonial Carousel */}
       <div data-reveal-section>
         <div data-reveal-item>
           <TestimonialCarousel items={TESTIMONIALS} />
         </div>
       </div>
 
-      {/* 9. Pre-Footer CTA */}
+      {/* 10. Pre-Footer CTA */}
       <div data-reveal-section>
         <div data-reveal-item>
-          <PreFooterCta />
+          <PreFooterCta
+            secondaryCtaLabel="Become a partner"
+            secondaryCtaTo="/partners"
+          />
         </div>
       </div>
     </>

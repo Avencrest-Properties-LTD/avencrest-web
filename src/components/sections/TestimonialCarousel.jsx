@@ -42,12 +42,12 @@ export default function TestimonialCarousel({ items = [] }) {
           <Swiper
             modules={[Autoplay]}
             loop={items.length > 1}
-            speed={650}
+            speed={450}
             spaceBetween={32}
             autoplay={
               prefersReducedMotion || items.length <= 1
                 ? false
-                : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+                : { delay: 2400, disableOnInteraction: false, pauseOnMouseEnter: true }
             }
             onSwiper={(swiper) => {
               swiperRef.current = swiper;

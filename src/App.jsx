@@ -13,6 +13,7 @@ const WorksPage = lazy(() => import('./pages/WorksPage'));
 const DevelopmentsPage = lazy(() => import('./pages/DevelopmentsPage'));
 const InvestPage = lazy(() => import('./pages/InvestPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/developments" element={<DevelopmentsPage />} />
             <Route path="/invest" element={<InvestPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/partners" element={<PartnersPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFoundPage />} />

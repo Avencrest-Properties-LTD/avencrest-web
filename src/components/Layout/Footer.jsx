@@ -12,6 +12,7 @@ const EXPLORE_LINKS = [
 const PORTFOLIO_LINKS = [
   { label: 'Our Projects', to: '/projects' },
   { label: 'Our Works', to: '/works' },
+  { label: 'Our Partners', to: '/partners' },
   { label: 'Contact Us', to: '/contact' },
 ];
 

@@ -13,6 +13,8 @@ export default function PreFooterCta({
   titleLine2 = 'Our next conversation.',
   ctaLabel = 'Book a consultation',
   ctaTo = '/contact',
+  secondaryCtaLabel,
+  secondaryCtaTo,
 }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -70,9 +72,16 @@ export default function PreFooterCta({
             </h2>
           </div>
 
-          <Button variant="white" to={ctaTo} className="rounded-md">
-            {ctaLabel}
-          </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button variant="white" to={ctaTo} className="rounded-md">
+              {ctaLabel}
+            </Button>
+            {secondaryCtaLabel && secondaryCtaTo && (
+              <Button variant="ghost-light" to={secondaryCtaTo} className="rounded-md">
+                {secondaryCtaLabel}
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Newsletter Signup Row */}
