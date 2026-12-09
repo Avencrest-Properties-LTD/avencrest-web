@@ -36,33 +36,6 @@ export const TRUST_STATS = [
   { value: '100% Turnkey', label: 'Integrated Delivery' },
 ];
 
-export const PARTNERS = [
-  {
-    name: 'Northline Studio',
-    mark: 'NS',
-    focus: 'Architecture & design',
-    description:
-      'A sample design collaborator bringing considered concepts and practical detailing to every brief.',
-    website: 'https://example.com/northline-studio',
-  },
-  {
-    name: 'Form & Field Engineering',
-    mark: 'F&F',
-    focus: 'Engineering',
-    description:
-      'A sample engineering collaborator focused on coordinated planning and dependable technical delivery.',
-    website: 'https://example.com/form-and-field',
-  },
-  {
-    name: 'Groundwork Development Group',
-    mark: 'GDG',
-    focus: 'Development',
-    description:
-      'A sample development collaborator aligned around thoughtful places and long-term value.',
-    website: 'https://example.com/groundwork',
-  },
-];
-
 export const ABOUT_DATA = {
   eyebrow: 'ABOUT AVENCREST',
   titleLine1: 'Thoughtful spaces.',
@@ -208,53 +181,5 @@ export const PROCESS_STEPS = [
     title: 'Handover',
     description:
       'Thorough final inspections, commissioning, and a seamless transition into your completed space.',
-  },
-];
-
-/*
- * NOTE: Static fallback data — will be fetched from the backend API in production.
- * Endpoint: GET /api/v1/testimonials?isPublished=true
- * Expected Payload:
- * {
- *   "success": true,
- *   "data": [
- *     {
- *       "id": "test_01",
- *       "quote": "A shared vision. Clear communication. A result that feels considered in every detail.",
- *       "name": "Tunde Adeyemi",
- *       "role": "Private Client · Ikoyi",
- *       "initials": "TA",
- *       "avatarUrl": "https://cdn.avencrest.com/testimonials/tunde.webp", // optional
- *       "project": "The Ikoyi Residence",
- *       "order": 1,
- *       "isPublished": true
- *     }
- *   ]
- * }
- */
-export const TESTIMONIALS = [
-  {
-    quote:
-      'A shared vision. Clear communication. A result that feels considered in every detail.',
-    name: 'Tunde Adeyemi',
-    role: 'Private Client · Ikoyi',
-    initials: 'TA',
-    project: 'The Ikoyi Residence',
-  },
-  {
-    quote:
-      'Avencrest brought structure and transparency to our entire build. Every milestone was delivered with remarkable discipline.',
-    name: 'Amaka Okafor',
-    role: 'Managing Partner · Victoria Island',
-    initials: 'AO',
-    project: 'Victoria Island Retreat',
-  },
-  {
-    quote:
-      'From early feasibility to final commissioning, their team balanced architectural ambition with practical execution.',
-    name: 'Chidi Nwosu',
-    role: 'Development Director · Abuja',
-    initials: 'CN',
-    project: 'Commercial Annex',
   },
 ];

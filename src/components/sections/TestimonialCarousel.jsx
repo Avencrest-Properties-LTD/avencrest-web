@@ -35,11 +35,14 @@ export default function TestimonialCarousel({ items = [] }) {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const carouselKey = items.map((item) => item.id ?? item.name).join('|');
+
   return (
     <section className="bg-white py-20 lg:py-28">
       <Container>
         <div className="mx-auto max-w-4xl">
           <Swiper
+            key={carouselKey}
             modules={[Autoplay]}
             loop={items.length > 1}
             speed={450}
@@ -55,7 +58,7 @@ export default function TestimonialCarousel({ items = [] }) {
             onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
           >
             {items.map((item) => (
-              <SwiperSlide key={item.name}>
+              <SwiperSlide key={item.id ?? item.name}>
                 <div>
                   <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
                     {/* Client avatar — top centered on mobile, right column on desktop */}
@@ -105,7 +108,7 @@ export default function TestimonialCarousel({ items = [] }) {
             <div className="flex items-center gap-2">
               {items.map((item, idx) => (
                 <button
-                  key={item.name}
+                  key={item.id ?? item.name}
                   type="button"
                   onClick={() => swiperRef.current?.slideToLoop(idx)}
                   aria-label={`View testimonial ${idx + 1}`}
