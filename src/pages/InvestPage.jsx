@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Button, Container } from '../components/ui';
+import { FaqSection } from '../components/sections';
 
 /* ─── Assets ─────────────────────────────────────────────── */
 import heroImg from '../assets/images/properties/2storey building.jpg';
@@ -74,57 +75,12 @@ const PROCESS_STEPS = [
   },
 ];
 
-const FAQS = [
-  {
-    question: 'Is an investment currently available?',
-    answer:
-      'Opportunities are discussed on a private basis. Availability depends on current pipeline stage and alignment with your investment criteria.',
-  },
-  {
-    question: 'Are returns guaranteed?',
-    answer:
-      'No. Property development involves real market, delivery and commercial risks. We do not present projections as guaranteed outcomes.',
-  },
-  {
-    question: 'What should I review before proceeding?',
-    answer:
-      'You should review the project brief, delivery structure, timeline, risk factors and seek independent legal and financial advice.',
-  },
-];
-
 const INITIAL_FORM_STATE = {
   fullName: '',
   email: '',
   focus: '',
   message: '',
 };
-
-function FaqItem({ question, answer }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-primary/10">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-secondary"
-        aria-expanded={open}
-      >
-        <h3 className="text-base font-medium text-ink sm:text-lg">{question}</h3>
-        {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-muted" />
-        ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-muted" />
-        )}
-      </button>
-      {open && (
-        <div className="pb-6 pr-10">
-          <p className="text-sm leading-relaxed text-muted">{answer}</p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 /* ─── Page Component ─────────────────────────────────────── */
 export default function InvestPage() {
@@ -326,22 +282,7 @@ export default function InvestPage() {
       </section>
 
       {/* ── 6. A Few Things to Know ───────────────────────────── */}
-
-      <section className="bg-white py-16 lg:py-24">
-              <Container>
-                <div className="mx-auto max-w-3xl">
-                  <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
-                  A few things to know.
-                </h2>
-      
-                  <div className="divide-y divide-primary/10 border-t border-primary/10">
-                    {FAQS.map((faq) => (
-                      <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
-                    ))}
-                  </div>
-                </div>
-              </Container>
-            </section>
+      <FaqSection category="INVESTMENT" heading="A few things to know." />
 
       {/* ── 7. Register Your Interest ─────────────────────────── */}
       <section id="register-interest" className="scroll-mt-24 bg-white pb-16 lg:pb-24">

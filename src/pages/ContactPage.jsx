@@ -4,13 +4,12 @@ import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Clock,
   Mail,
   MapPin,
 } from 'lucide-react';
 import { Button, Container } from '../components/ui';
+import { FaqSection } from '../components/sections';
 import ProjectLocationMap from '../components/sections/ProjectLocationMap';
 
 /* ─── Data ──────────────────────────────────────────────── */
@@ -111,52 +110,6 @@ const SOCIAL_LINKS = [
   { label: 'X (Twitter)', href: 'https://x.com/avencrest_prop', Icon: XIcon },
   { label: 'TikTok', href: 'https://www.tiktok.com/@avencrestproperties', Icon: TikTokIcon },
 ];
-
-const FAQS = [
-  {
-    question: 'What can I discuss in a consultation?',
-    answer:
-      'Your project goals, site or property, preferred services, current stage, and the possibilities you want to explore.',
-  },
-  {
-    question: 'Can you work from an existing design?',
-    answer:
-      'Bring the drawings and project background with your brief. We can discuss the appropriate commercial or service agreement scope.',
-  },
-  {
-    question: 'What should I prepare?',
-    answer:
-      'Bring any site information, documents, imagery, timelines, budget, and tell us any relevant constraints. Loose ideas are welcome too.',
-  },
-];
-
-/* ─── FAQ Accordion Item ──────────────────────────────────── */
-function FaqItem({ question, answer }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-primary/10">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-secondary"
-        aria-expanded={open}
-      >
-        <h3 className="text-base font-medium text-ink sm:text-lg">{question}</h3>
-        {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-muted" />
-        ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-muted" />
-        )}
-      </button>
-      {open && (
-        <div className="pb-6 pr-10">
-          <p className="text-sm leading-relaxed text-muted">{answer}</p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 const INITIAL_FORM_STATE = {
   fullName: '',
@@ -673,24 +626,11 @@ export default function ContactPage() {
       </section>
 
       {/* ── 4. FAQ Section ────────────────────────────────────── */}
-      <section className="bg-white py-16 lg:py-24">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              BEFORE WE CHAT
-            </p>
-            <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
-              A little clarity.
-            </h2>
-
-            <div className="divide-y divide-primary/10 border-t border-primary/10">
-              {FAQS.map((faq) => (
-                <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
+      <FaqSection
+        category="CONTACT"
+        eyebrow="BEFORE WE CHAT"
+        heading="A little clarity."
+      />
     </>
   );
 }
