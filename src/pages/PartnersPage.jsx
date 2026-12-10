@@ -4,6 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui';
 import { fetchActivePartners } from '../services/content';
+import { submitEnquiry } from '../services/enquiries';
 
 function getPartnerMark(partner) {
   if (partner.mark && partner.mark.trim()) {
@@ -43,6 +44,9 @@ export default function PartnersPage() {
   const [partnersError, setPartnersError] = useState(false);
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [referenceId, setReferenceId] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -95,17 +99,44 @@ export default function PartnersPage() {
       ...previous,
       [name]: type === 'checkbox' ? checked : value,
     }));
+    if (error) setError(null);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Keep this aligned with ContactPage until a submission service is configured.
-    console.log('Partner inquiry submitted:', formData);
-    setSubmitted(true);
+    if (submitting) return;
+
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const result = await submitEnquiry({
+        kind: 'PARTNERSHIP',
+        fullName: formData.fullName.trim(),
+        organization: formData.organization.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        service: formData.partnershipType.trim(),
+        message: formData.message.trim(),
+        privacyAccepted: formData.privacyAccepted,
+      });
+      setReferenceId(result?.referenceId || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your partnership inquiry right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_STATE);
+    setReferenceId('');
+    setError(null);
     setSubmitted(false);
   };
 
@@ -270,8 +301,7 @@ export default function PartnersPage() {
                 organization and the partnership you have in mind.
               </p>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                This form currently follows the contact page&apos;s local confirmation
-                flow. Submissions are not sent to a backend yet.
+                All partnership enquiries are reviewed directly by our team.
               </p>
             </div>
 
@@ -286,9 +316,14 @@ export default function PartnersPage() {
                       Thank you for your interest.
                     </h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                      Your partner inquiry has been noted. We appreciate you sharing
+                      Your partner inquiry has been received. We appreciate you sharing
                       more about your organization.
                     </p>
+                    {referenceId && (
+                      <p className="mt-3 text-xs font-medium tracking-wide text-primary">
+                        Reference: {referenceId}
+                      </p>
+                    )}
                     <button
                       type="button"
                       onClick={handleReset}
@@ -430,11 +465,21 @@ export default function PartnersPage() {
                         </span>
                       </label>
 
+                      {error && (
+                        <p
+                          role="alert"
+                          className="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+                        >
+                          {error}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-primary px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                        disabled={submitting}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-primary px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        Submit partnership inquiry
+                        {submitting ? 'Submitting...' : 'Submit partnership inquiry'}
                       </button>
                     </form>
                   </>

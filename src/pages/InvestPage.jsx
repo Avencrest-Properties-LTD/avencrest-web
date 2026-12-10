@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Button, Container } from '../components/ui';
 import { FaqSection } from '../components/sections';
+import { submitEnquiry } from '../services/enquiries';
 
 /* ─── Assets ─────────────────────────────────────────────── */
 import heroImg from '../assets/images/properties/2storey building.jpg';
@@ -86,21 +87,48 @@ const INITIAL_FORM_STATE = {
 export default function InvestPage() {
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [referenceId, setReferenceId] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (error) setError(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // NOTE: Currently logs to console. Will POST to backend API when ready.
-    console.log('Investment inquiry submitted:', formData);
-    setSubmitted(true);
+    if (submitting) return;
+
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const result = await submitEnquiry({
+        kind: 'INVESTMENT',
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        focus: formData.focus.trim(),
+        message: formData.message.trim(),
+      });
+      setReferenceId(result?.referenceId || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your investment inquiry right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_STATE);
+    setReferenceId('');
+    setError(null);
     setSubmitted(false);
   };
 
@@ -320,6 +348,11 @@ export default function InvestPage() {
                       Our team will review your investment criteria and reach out
                       directly to arrange a conversation.
                     </p>
+                    {referenceId && (
+                      <p className="mt-3 text-xs font-medium tracking-wide text-primary">
+                        Reference: {referenceId}
+                      </p>
+                    )}
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                       <button
                         type="button"
@@ -426,14 +459,25 @@ export default function InvestPage() {
                         offer or commitment.
                       </p>
 
+                      {error && (
+                        <p
+                          role="alert"
+                          className="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+                        >
+                          {error}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-auto"
+                        disabled={submitting}
+                        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                       >
-                        Send investment inquiry
+                        {submitting ? 'Sending...' : 'Send investment inquiry'}
                         <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </form>
+
                   </>
                 )}
               </div>
