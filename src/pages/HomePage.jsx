@@ -48,6 +48,10 @@ export default function HomePage() {
   const [activeServiceIndex, setActiveServiceIndex] = useState(defaultServiceIndex);
   const [partners, setPartners] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
+  const [partnersLoading, setPartnersLoading] = useState(true);
+  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
+  const [partnersError, setPartnersError] = useState(null);
+  const [testimonialsError, setTestimonialsError] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -60,10 +64,26 @@ export default function HomePage() {
       if (!active) return;
       if (partnersResult.status === 'fulfilled') {
         setPartners(partnersResult.value);
+        setPartnersError(null);
+      } else {
+        setPartnersError(
+          partnersResult.reason instanceof Error
+            ? partnersResult.reason.message
+            : 'Partners could not be loaded right now.',
+        );
       }
+      setPartnersLoading(false);
       if (testimonialsResult.status === 'fulfilled') {
         setTestimonials(testimonialsResult.value);
+        setTestimonialsError(null);
+      } else {
+        setTestimonialsError(
+          testimonialsResult.reason instanceof Error
+            ? testimonialsResult.reason.message
+            : 'Testimonials could not be loaded right now.',
+        );
       }
+      setTestimonialsLoading(false);
     };
 
     loadHomeContent();
@@ -189,7 +209,11 @@ export default function HomePage() {
       {/* 3. Partner Carousel */}
       <div data-reveal-section>
         <div data-reveal-item>
-          <PartnerCarousel items={partners} />
+          <PartnerCarousel
+            items={partners}
+            loading={partnersLoading}
+            error={partnersError}
+          />
         </div>
       </div>
 
@@ -438,7 +462,11 @@ export default function HomePage() {
       {/* 9. Client Testimonial Carousel */}
       <div data-reveal-section>
         <div data-reveal-item>
-          <TestimonialCarousel items={testimonials} />
+          <TestimonialCarousel
+            items={testimonials}
+            loading={testimonialsLoading}
+            error={testimonialsError}
+          />
         </div>
       </div>
 
