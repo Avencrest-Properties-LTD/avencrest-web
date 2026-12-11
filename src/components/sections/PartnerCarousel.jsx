@@ -31,11 +31,11 @@ export default function PartnerCarousel({ items = [] }) {
                     rel="noopener noreferrer"
                     tabIndex={isCopy ? -1 : undefined}
                     aria-label={`Visit ${partner.name} (sample partner website)`}
-                    className="group flex min-h-28 w-[min(82vw,360px)] items-center justify-center border border-primary/10 bg-[#FAF9F5] p-5 transition-colors hover:border-primary/30 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-[330px]"
+                    className="group flex h-28 w-36 items-center justify-center p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <span
                       aria-hidden="true"
-                      className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-sm font-semibold tracking-wide text-white transition-transform group-hover:scale-105"
+                      className="flex h-24 w-24 items-center justify-center rounded-full bg-primary text-lg font-semibold tracking-wide text-white transition-transform group-hover:scale-105"
                     >
                       {partner.mark}
                     </span>
