@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Button, Container } from '../components/ui';
+import { FaqSection } from '../components/sections';
+import { submitEnquiry } from '../services/enquiries';
 
 /* ─── Assets ─────────────────────────────────────────────── */
 import heroImg from '../assets/images/properties/2storey building.jpg';
@@ -74,24 +76,6 @@ const PROCESS_STEPS = [
   },
 ];
 
-const FAQS = [
-  {
-    question: 'Is an investment currently available?',
-    answer:
-      'Opportunities are discussed on a private basis. Availability depends on current pipeline stage and alignment with your investment criteria.',
-  },
-  {
-    question: 'Are returns guaranteed?',
-    answer:
-      'No. Property development involves real market, delivery and commercial risks. We do not present projections as guaranteed outcomes.',
-  },
-  {
-    question: 'What should I review before proceeding?',
-    answer:
-      'You should review the project brief, delivery structure, timeline, risk factors and seek independent legal and financial advice.',
-  },
-];
-
 const INITIAL_FORM_STATE = {
   fullName: '',
   email: '',
@@ -99,52 +83,52 @@ const INITIAL_FORM_STATE = {
   message: '',
 };
 
-function FaqItem({ question, answer }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-primary/10">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-secondary"
-        aria-expanded={open}
-      >
-        <h3 className="text-base font-medium text-ink sm:text-lg">{question}</h3>
-        {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-muted" />
-        ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-muted" />
-        )}
-      </button>
-      {open && (
-        <div className="pb-6 pr-10">
-          <p className="text-sm leading-relaxed text-muted">{answer}</p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* ─── Page Component ─────────────────────────────────────── */
 export default function InvestPage() {
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [referenceId, setReferenceId] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (error) setError(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // NOTE: Currently logs to console. Will POST to backend API when ready.
-    console.log('Investment inquiry submitted:', formData);
-    setSubmitted(true);
+    if (submitting) return;
+
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const result = await submitEnquiry({
+        kind: 'INVESTMENT',
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        focus: formData.focus.trim(),
+        message: formData.message.trim(),
+      });
+      setReferenceId(result?.referenceId || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your investment inquiry right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_STATE);
+    setReferenceId('');
+    setError(null);
     setSubmitted(false);
   };
 
@@ -326,22 +310,7 @@ export default function InvestPage() {
       </section>
 
       {/* ── 6. A Few Things to Know ───────────────────────────── */}
-
-      <section className="bg-white py-16 lg:py-24">
-              <Container>
-                <div className="mx-auto max-w-3xl">
-                  <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
-                  A few things to know.
-                </h2>
-      
-                  <div className="divide-y divide-primary/10 border-t border-primary/10">
-                    {FAQS.map((faq) => (
-                      <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
-                    ))}
-                  </div>
-                </div>
-              </Container>
-            </section>
+      <FaqSection category="INVESTMENT" heading="A few things to know." />
 
       {/* ── 7. Register Your Interest ─────────────────────────── */}
       <section id="register-interest" className="scroll-mt-24 bg-white pb-16 lg:pb-24">
@@ -379,6 +348,11 @@ export default function InvestPage() {
                       Our team will review your investment criteria and reach out
                       directly to arrange a conversation.
                     </p>
+                    {referenceId && (
+                      <p className="mt-3 text-xs font-medium tracking-wide text-primary">
+                        Reference: {referenceId}
+                      </p>
+                    )}
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                       <button
                         type="button"
@@ -485,14 +459,25 @@ export default function InvestPage() {
                         offer or commitment.
                       </p>
 
+                      {error && (
+                        <p
+                          role="alert"
+                          className="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+                        >
+                          {error}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-auto"
+                        disabled={submitting}
+                        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                       >
-                        Send investment inquiry
+                        {submitting ? 'Sending...' : 'Send investment inquiry'}
                         <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </form>
+
                   </>
                 )}
               </div>

@@ -4,14 +4,14 @@ import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Clock,
   Mail,
   MapPin,
 } from 'lucide-react';
 import { Button, Container } from '../components/ui';
+import { FaqSection } from '../components/sections';
 import ProjectLocationMap from '../components/sections/ProjectLocationMap';
+import { submitEnquiry } from '../services/enquiries';
 
 /* ─── Data ──────────────────────────────────────────────── */
 import heroImg from '../assets/images/properties/2storey building.jpg';
@@ -112,52 +112,6 @@ const SOCIAL_LINKS = [
   { label: 'TikTok', href: 'https://www.tiktok.com/@avencrestproperties', Icon: TikTokIcon },
 ];
 
-const FAQS = [
-  {
-    question: 'What can I discuss in a consultation?',
-    answer:
-      'Your project goals, site or property, preferred services, current stage, and the possibilities you want to explore.',
-  },
-  {
-    question: 'Can you work from an existing design?',
-    answer:
-      'Bring the drawings and project background with your brief. We can discuss the appropriate commercial or service agreement scope.',
-  },
-  {
-    question: 'What should I prepare?',
-    answer:
-      'Bring any site information, documents, imagery, timelines, budget, and tell us any relevant constraints. Loose ideas are welcome too.',
-  },
-];
-
-/* ─── FAQ Accordion Item ──────────────────────────────────── */
-function FaqItem({ question, answer }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-primary/10">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-secondary"
-        aria-expanded={open}
-      >
-        <h3 className="text-base font-medium text-ink sm:text-lg">{question}</h3>
-        {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-muted" />
-        ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-muted" />
-        )}
-      </button>
-      {open && (
-        <div className="pb-6 pr-10">
-          <p className="text-sm leading-relaxed text-muted">{answer}</p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 const INITIAL_FORM_STATE = {
   fullName: '',
   email: '',
@@ -175,6 +129,9 @@ const INITIAL_FORM_STATE = {
 export default function ContactPage() {
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [referenceId, setReferenceId] = useState('');
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -183,6 +140,7 @@ export default function ContactPage() {
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
+    if (error) setError(null);
   };
 
   const handleInterestToggle = (id) => {
@@ -192,18 +150,60 @@ export default function ContactPage() {
         ? prev.interests.filter((i) => i !== id)
         : [...prev.interests, id],
     }));
+    if (error) setError(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // NOTE: Currently logs to console. Will POST to backend API when ready.
-    // See /contact.md for full API specification.
-    console.log('Contact form submitted:', formData);
-    setSubmitted(true);
+    if (submitting) return;
+
+    if (formData.interests.length === 0) {
+      setError('Please select at least one area of interest.');
+      return;
+    }
+
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const interestLabels = formData.interests.map(
+        (id) => INTEREST_OPTIONS.find((opt) => opt.id === id)?.label || id,
+      );
+      const location = [formData.city.trim(), formData.state.trim()]
+        .filter(Boolean)
+        .join(', ');
+
+      const result = await submitEnquiry({
+        kind: 'CONTACT',
+        category: 'PROJECT',
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        budget: formData.budget.trim() || undefined,
+        interests: interestLabels,
+        stage: formData.stage.trim(),
+        location,
+        message: formData.message.trim(),
+        privacyAccepted: formData.privacyAccepted,
+      });
+
+      setReferenceId(result?.referenceId || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your inquiry right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_STATE);
+    setReferenceId('');
+    setError(null);
     setSubmitted(false);
   };
 
@@ -382,6 +382,11 @@ export default function ContactPage() {
                       We have received your project details and our team will review them and
                       get back to you shortly.
                     </p>
+                    {referenceId && (
+                      <p className="mt-3 text-xs font-medium tracking-wide text-primary">
+                        Reference: {referenceId}
+                      </p>
+                    )}
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                       <button
                         type="button"
@@ -628,12 +633,22 @@ export default function ContactPage() {
                     </span>
                   </label>
 
+                  {error && (
+                    <p
+                      role="alert"
+                      className="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+                    >
+                      {error}
+                    </p>
+                  )}
+
                   {/* Submit */}
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    Send enquiry
+                    {submitting ? 'Sending...' : 'Send enquiry'}
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                 </form>
@@ -673,24 +688,11 @@ export default function ContactPage() {
       </section>
 
       {/* ── 4. FAQ Section ────────────────────────────────────── */}
-      <section className="bg-white py-16 lg:py-24">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              BEFORE WE CHAT
-            </p>
-            <h2 className="mb-10 text-3xl font-normal leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]">
-              A little clarity.
-            </h2>
-
-            <div className="divide-y divide-primary/10 border-t border-primary/10">
-              {FAQS.map((faq) => (
-                <FaqItem key={faq.question} question={faq.question} answer={faq.answer} />
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
+      <FaqSection
+        category="CONTACT"
+        eyebrow="BEFORE WE CHAT"
+        heading="A little clarity."
+      />
     </>
   );
 }

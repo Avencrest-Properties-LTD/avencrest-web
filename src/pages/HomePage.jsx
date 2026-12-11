@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade } from 'swiper/modules';
@@ -23,11 +23,13 @@ import {
   FEATURED_PROJECTS,
   HERO_DATA,
   PROCESS_STEPS,
-  PARTNERS,
   SERVICES_LIST,
-  TESTIMONIALS,
   TRUST_STATS,
 } from '../data/homeData';
+import {
+  fetchActivePartners,
+  fetchPublishedTestimonials,
+} from '../services/content';
 
 const SERVICE_ICONS = [DraftingCompass, Building2, HardHat, ClipboardCheck, Layers];
 
@@ -44,6 +46,64 @@ export default function HomePage() {
     SERVICES_LIST.findIndex((s) => s.featured),
   );
   const [activeServiceIndex, setActiveServiceIndex] = useState(defaultServiceIndex);
+  const [partners, setPartners] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [partnersLoading, setPartnersLoading] = useState(true);
+  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
+  const [partnersError, setPartnersError] = useState(null);
+  const [testimonialsError, setTestimonialsError] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadHomeContent = async () => {
+      const [partnersResult, testimonialsResult] = await Promise.allSettled([
+        fetchActivePartners(),
+        fetchPublishedTestimonials(),
+      ]);
+      if (!active) return;
+      if (partnersResult.status === 'fulfilled') {
+        setPartners(partnersResult.value);
+        setPartnersError(null);
+      } else {
+        setPartnersError(
+          partnersResult.reason instanceof Error
+            ? partnersResult.reason.message
+            : 'Partners could not be loaded right now.',
+        );
+      }
+      setPartnersLoading(false);
+      if (testimonialsResult.status === 'fulfilled') {
+        setTestimonials(testimonialsResult.value);
+        setTestimonialsError(null);
+      } else {
+        setTestimonialsError(
+          testimonialsResult.reason instanceof Error
+            ? testimonialsResult.reason.message
+            : 'Testimonials could not be loaded right now.',
+        );
+      }
+      setTestimonialsLoading(false);
+    };
+
+    loadHomeContent();
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        loadHomeContent();
+      }
+    };
+    const handleFocus = () => loadHomeContent();
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      active = false;
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
 
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -149,7 +209,11 @@ export default function HomePage() {
       {/* 3. Partner Carousel */}
       <div data-reveal-section>
         <div data-reveal-item>
-          <PartnerCarousel items={PARTNERS} />
+          <PartnerCarousel
+            items={partners}
+            loading={partnersLoading}
+            error={partnersError}
+          />
         </div>
       </div>
 
@@ -398,7 +462,11 @@ export default function HomePage() {
       {/* 9. Client Testimonial Carousel */}
       <div data-reveal-section>
         <div data-reveal-item>
-          <TestimonialCarousel items={TESTIMONIALS} />
+          <TestimonialCarousel
+            items={testimonials}
+            loading={testimonialsLoading}
+            error={testimonialsError}
+          />
         </div>
       </div>
 

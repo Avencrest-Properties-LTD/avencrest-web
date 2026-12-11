@@ -1,9 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui';
-import { PARTNERS } from '../data/homeData';
+import { fetchActivePartners } from '../services/content';
+import { submitEnquiry } from '../services/enquiries';
+
+function getPartnerMark(partner) {
+  if (partner.mark && partner.mark.trim()) {
+    return partner.mark.trim();
+  }
+  const words = String(partner.name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  return words
+    .slice(0, 3)
+    .map((word) => word[0]?.toUpperCase() || '')
+    .join('');
+}
 
 const INITIAL_FORM_STATE = {
   fullName: '',
@@ -24,8 +39,59 @@ const PARTNERSHIP_TYPES = [
 ];
 
 export default function PartnersPage() {
+  const [partners, setPartners] = useState([]);
+  const [loadingPartners, setLoadingPartners] = useState(true);
+  const [partnersError, setPartnersError] = useState(false);
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [referenceId, setReferenceId] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    const loadPartners = async (showLoading) => {
+      if (showLoading) {
+        setLoadingPartners(true);
+        setPartnersError(false);
+      }
+
+      try {
+        const items = await fetchActivePartners();
+        if (!active) return;
+        setPartners(items);
+        setPartnersError(false);
+      } catch {
+        if (!active) return;
+        if (showLoading) {
+          setPartnersError(true);
+        }
+      } finally {
+        if (active && showLoading) {
+          setLoadingPartners(false);
+        }
+      }
+    };
+
+    loadPartners(true);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        loadPartners(false);
+      }
+    };
+    const handleFocus = () => loadPartners(false);
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      active = false;
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
 
   const handleChange = (event) => {
     const { name, value, checked, type } = event.target;
@@ -33,17 +99,44 @@ export default function PartnersPage() {
       ...previous,
       [name]: type === 'checkbox' ? checked : value,
     }));
+    if (error) setError(null);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Keep this aligned with ContactPage until a submission service is configured.
-    console.log('Partner inquiry submitted:', formData);
-    setSubmitted(true);
+    if (submitting) return;
+
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const result = await submitEnquiry({
+        kind: 'PARTNERSHIP',
+        fullName: formData.fullName.trim(),
+        organization: formData.organization.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        service: formData.partnershipType.trim(),
+        message: formData.message.trim(),
+        privacyAccepted: formData.privacyAccepted,
+      });
+      setReferenceId(result?.referenceId || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your partnership inquiry right now. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_STATE);
+    setReferenceId('');
+    setError(null);
     setSubmitted(false);
   };
 
@@ -99,47 +192,95 @@ export default function PartnersPage() {
             </p>
           </div>
 
-          <p className="mt-5 text-xs text-muted">
-            Sample partner profiles and links are mock content for layout preview.
-          </p>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PARTNERS.map((partner) => (
-              <article
-                key={partner.name}
-                className="flex flex-col border border-primary/10 bg-white p-6 sm:p-8"
-              >
-                <a
-                  href={partner.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${partner.name} (sample partner website)`}
-                  className="group flex min-h-36 items-center justify-between gap-4 border-b border-primary/10 pb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                >
+          {loadingPartners ? (
+            <div
+              role="status"
+              aria-label="Loading partners"
+              className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {[0, 1, 2].map((idx) => (
+                <div
+                  key={idx}
+                  className="h-52 animate-pulse border border-primary/10 bg-white p-6 sm:p-8"
+                />
+              ))}
+            </div>
+          ) : partnersError ? (
+            <p className="mt-8 border border-primary/10 bg-white p-6 text-sm text-muted">
+              Partners could not be loaded right now.
+            </p>
+          ) : partners.length === 0 ? (
+            <p className="mt-8 border border-primary/10 bg-white p-6 text-sm text-muted">
+              No active partners listed right now.
+            </p>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {partners.map((partner) => {
+                const badge = partner.logoUrl ? (
+                  <img
+                    src={partner.logoUrl}
+                    alt={partner.name}
+                    className="h-16 w-16 shrink-0 rounded-full border border-primary/10 bg-white object-contain p-1.5"
+                  />
+                ) : (
                   <span
                     aria-hidden="true"
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-sm font-semibold tracking-wide text-white"
+                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold tracking-wide text-white"
                   >
-                    {partner.mark}
+                    {getPartnerMark(partner)}
                   </span>
+                );
+
+                const headerMeta = (
                   <span className="text-right">
-                    <span className="block text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-                      {partner.focus}
-                    </span>
+                    {partner.focus && (
+                      <span className="block text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+                        {partner.focus}
+                      </span>
+                    )}
                     <span className="mt-2 block text-lg font-medium leading-snug text-ink transition-colors group-hover:text-secondary">
                       {partner.name}
                     </span>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-secondary">
-                      Sample profile <span aria-hidden="true">↗</span>
-                    </span>
+                    {partner.website && (
+                      <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-secondary">
+                        Visit website <span aria-hidden="true">↗</span>
+                      </span>
+                    )}
                   </span>
-                </a>
-                <p className="mt-5 text-sm leading-relaxed text-muted">
-                  {partner.description}
-                </p>
-              </article>
-            ))}
-          </div>
+                );
+
+                return (
+                  <article
+                    key={partner.id ?? partner.name}
+                    className="flex flex-col border border-primary/10 bg-white p-6 sm:p-8"
+                  >
+                    {partner.website ? (
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${partner.name}`}
+                        className="group flex min-h-36 items-center justify-between gap-4 border-b border-primary/10 pb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      >
+                        {badge}
+                        {headerMeta}
+                      </a>
+                    ) : (
+                      <div className="flex min-h-36 items-center justify-between gap-4 border-b border-primary/10 pb-6">
+                        {badge}
+                        {headerMeta}
+                      </div>
+                    )}
+                    {partner.description && (
+                      <p className="mt-5 text-sm leading-relaxed text-muted">
+                        {partner.description}
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </Container>
       </section>
 
@@ -160,8 +301,7 @@ export default function PartnersPage() {
                 organization and the partnership you have in mind.
               </p>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                This form currently follows the contact page&apos;s local confirmation
-                flow. Submissions are not sent to a backend yet.
+                All partnership enquiries are reviewed directly by our team.
               </p>
             </div>
 
@@ -176,9 +316,14 @@ export default function PartnersPage() {
                       Thank you for your interest.
                     </h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                      Your partner inquiry has been noted. We appreciate you sharing
+                      Your partner inquiry has been received. We appreciate you sharing
                       more about your organization.
                     </p>
+                    {referenceId && (
+                      <p className="mt-3 text-xs font-medium tracking-wide text-primary">
+                        Reference: {referenceId}
+                      </p>
+                    )}
                     <button
                       type="button"
                       onClick={handleReset}
@@ -320,11 +465,21 @@ export default function PartnersPage() {
                         </span>
                       </label>
 
+                      {error && (
+                        <p
+                          role="alert"
+                          className="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+                        >
+                          {error}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-primary px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                        disabled={submitting}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-primary px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#002f28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        Submit partnership inquiry
+                        {submitting ? 'Submitting...' : 'Submit partnership inquiry'}
                       </button>
                     </form>
                   </>
