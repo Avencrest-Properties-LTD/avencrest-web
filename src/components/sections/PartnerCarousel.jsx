@@ -41,19 +41,19 @@ export default function PartnerCarousel({ items = [], loading = false, error = n
                       <img
                         src={partner.logoUrl}
                         alt={partner.name}
-                        className="max-h-16 max-w-[180px] object-contain transition-transform group-hover:scale-105"
+                        className="max-h-24 max-w-[240px] object-contain transition-transform group-hover:scale-105"
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-sm font-semibold tracking-wide text-white transition-transform group-hover:scale-105"
+                        className="text-3xl font-semibold tracking-wide text-primary transition-transform group-hover:scale-105"
                       >
                         {getPartnerMark(partner)}
                       </span>
                     );
 
                     const cardClass =
-                      'group flex min-h-28 w-[min(82vw,360px)] items-center justify-center border border-primary/10 bg-[#FAF9F5] p-5 transition-colors hover:border-primary/30 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-[330px]';
+                      'group flex h-28 w-[min(82vw,360px)] items-center justify-center p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-[330px]';
 
                     if (partner.website) {
                       return (
