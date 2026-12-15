@@ -20,7 +20,7 @@ const CONNECT_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/avencrestintegrated/',external: true },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596527733211',external: true },
   { label: 'TikTok', href: 'https://www.tiktok.com/@avencrestproperties',external: true },
-  { label: 'hello@avencrest.com', href: 'mailto:hello@avencrest.com', external: false },
+  { label: 'inquiry@avencrestintegratedlimited.com', href: 'mailto:inquiry@avencrestintegratedlimited.com', external: false },
 ];
 
 const LEGAL_LINKS = [

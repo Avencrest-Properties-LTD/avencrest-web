@@ -40,7 +40,7 @@ export const TEAM_MEMBERS = [
       'Timber & Louver Facade Systems',
     ],
     featuredProjectIds: ['ikoyi-residence', 'victoria-island-retreat'],
-    email: 'hello@avencrest.com',
+    email: 'inquiry@avencrestintegratedlimited.com',
     linkedin: 'https://linkedin.com',
   },
   {
@@ -64,7 +64,7 @@ export const TEAM_MEMBERS = [
       'Client & Investor Relations',
     ],
     featuredProjectIds: ['marina-residence', 'avencrest-commercial'],
-    email: 'hello@avencrest.com',
+    email: 'inquiry@avencrestintegratedlimited.com',
     linkedin: 'https://linkedin.com',
   },
   {
@@ -88,7 +88,7 @@ export const TEAM_MEMBERS = [
       'Cost & Schedule Control',
     ],
     featuredProjectIds: ['garden-collection', 'terrace-collection'],
-    email: 'hello@avencrest.com',
+    email: 'inquiry@avencrestintegratedlimited.com',
     linkedin: 'https://linkedin.com',
   },
 ];

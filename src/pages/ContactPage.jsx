@@ -286,11 +286,11 @@ export default function ContactPage() {
                   EMAIL US DIRECTLY
                 </p>
                 <a
-                  href="mailto:hello@avencrest.com"
+                  href="mailto:inquiry@avencrestintegratedlimited.com"
                   className="inline-flex items-center gap-2 text-lg font-medium text-ink transition-colors hover:text-secondary"
                 >
                   <Mail className="h-4 w-4 text-muted" />
-                  hello@avencrest.com
+                  inquiry@avencrestintegratedlimited.com
                 </a>
               </div>
 
