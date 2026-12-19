@@ -101,7 +101,7 @@ export default function TermsPage() {
       </p>
       <p>
         If you have questions about these terms, please email{' '}
-        <a href="mailto:inquiry@avencrestintegratedlimited.com">inquiry@avencrestintegratedlimited.com</a>.
+        <a href="mailto:support@avencrestintegratedlimited.com">support@avencrestintegratedlimited.com</a>.
       </p>
     </LegalPageLayout>
   );

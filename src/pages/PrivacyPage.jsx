@@ -107,7 +107,7 @@ export default function PrivacyPage() {
       <p>
         To exercise any of these rights or ask a question about how Avencrest Integrated
         Limited handles your information, please write to{' '}
-        <a href="mailto:inquiry@avencrestintegratedlimited.com">inquiry@avencrestintegratedlimited.com</a>.
+        <a href="mailto:support@avencrestintegratedlimited.com">support@avencrestintegratedlimited.com</a>.
       </p>
     </LegalPageLayout>
   );
