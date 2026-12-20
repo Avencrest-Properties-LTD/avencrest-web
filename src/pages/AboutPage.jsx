@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { Button, Container, SectionHeader } from '../components/ui';
 import { PreFooterCta } from '../components/sections';
-import TeamShowcase from '../components/sections/TeamShowcase';
 import heroImg from '../assets/images/properties/2storey building.jpg';
 
 /* ─── Data ─────────────────────────────────────────────── */
