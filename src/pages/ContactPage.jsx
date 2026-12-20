@@ -221,7 +221,7 @@ export default function ContactPage() {
       <section className="relative flex min-h-[520px] items-end overflow-hidden bg-primary text-white lg:min-h-[620px]">
         <img
           src={heroImg}
-          alt="Avencrest modern building facade"
+          alt="Avencrest Integrated Limited modern building facade"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -326,7 +326,7 @@ export default function ContactPage() {
                 </p>
                 <ProjectLocationMap
                   coordinates={OFFICES[0].coordinates}
-                  title="Avencrest Head Office — Ibadan"
+                  title="Avencrest Integrated Limited Head Office — Ibadan"
                   address={OFFICES[0].address}
                   zoom={13}
                   className="!h-[240px] sm:!h-[260px]"

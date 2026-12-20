@@ -45,7 +45,7 @@ function extractErrorMessage(payload, status) {
 }
 
 /**
- * Submits a public inquiry (INVESTMENT, PARTNERSHIP, or CONTACT) to the Avencrest backend API.
+ * Submits a public inquiry (INVESTMENT, PARTNERSHIP, or CONTACT) to the Avencrest Integrated Limited backend API.
  */
 export async function submitEnquiry(payload) {
   let response;

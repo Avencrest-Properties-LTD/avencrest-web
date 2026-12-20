@@ -28,10 +28,10 @@ export const TEAM_MEMBERS = [
     cardBg: 'bg-[#BFE0CD]',
     portrait: victoriaPortrait,
     shortBio:
-      'Leads architectural direction, spatial planning, and climate-responsive residential design across Avencrest developments.',
+      'Leads architectural direction, spatial planning, and climate-responsive residential design across Avencrest Integrated Limited developments.',
     fullBio: [
       'Dr. Victoria Adebisi oversees architectural concept development and spatial strategy at Avencrest Integrated Limited. Her work focuses on balancing natural light, cross-ventilation, and tactile local materials suited to West African urban climates.',
-      'Before leading design at Avencrest, she advised on residential masterplans and mixed-use infill projects across Lagos, Ibadan, and Abuja, mentoring multidisciplinary teams from feasibility through detailed construction drawings.',
+      'Before leading design at Avencrest Integrated Limited, she advised on residential masterplans and mixed-use infill projects across Lagos, Ibadan, and Abuja, mentoring multidisciplinary teams from feasibility through detailed construction drawings.',
     ],
     qualifications: ['PhD Architecture', 'MNIA Certified Architect', '12+ Years Experience'],
     specialties: [
@@ -78,8 +78,8 @@ export const TEAM_MEMBERS = [
     shortBio:
       'Heads structural execution, site quality assurance, and turnkey delivery across residential and commercial builds.',
     fullBio: [
-      'Dr. Samuel Adebayo directs construction operations, engineering coordination, and on-site quality control for Avencrest projects. He translates architectural intent into durable structures built to strict material and safety standards.',
-      'With a background in structural engineering and large-scale project delivery, he oversees contractor coordination, milestone tracking, and final commissioning across every Avencrest build.',
+      'Dr. Samuel Adebayo directs construction operations, engineering coordination, and on-site quality control for Avencrest Integrated Limited projects. He translates architectural intent into durable structures built to strict material and safety standards.',
+      'With a background in structural engineering and large-scale project delivery, he oversees contractor coordination, milestone tracking, and final commissioning across every Avencrest Integrated Limited build.',
     ],
     qualifications: ['PhD Structural Engineering', 'COREN Registered Engineer', '14+ Years Experience'],
     specialties: [

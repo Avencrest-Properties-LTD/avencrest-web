@@ -287,9 +287,9 @@ export const PROJECTS = [
 
     nextProject: {
       id: 'avencrest-commercial',
-      title: 'Avencrest Commercial',
+      title: 'Avencrest Integrated Limited Commercial',
       image: storyCommercialImg,
-      imageAlt: 'Avencrest Commercial stone and glass building',
+      imageAlt: 'Avencrest Integrated Limited Commercial stone and glass building',
     },
   },
   {
@@ -297,12 +297,12 @@ export const PROJECTS = [
     badge: 'Commercial',
     category: 'commercial',
     location: 'COMMERCIAL · ABUJA',
-    title: 'Avencrest Commercial',
+    title: 'Avencrest Integrated Limited Commercial',
     typology: 'Commercial Development',
     description:
       'A contemporary mixed-use development combining textured masonry with expansive curtain glazing for modern corporate enterprise.',
     image: storyCommercialImg,
-    imageAlt: 'Avencrest Commercial stone and glass building',
+    imageAlt: 'Avencrest Integrated Limited Commercial stone and glass building',
 
     heroSubtitle: 'Contemporary corporate and commercial hub in Abuja.',
     overviewEyebrow: 'THE PROJECT',

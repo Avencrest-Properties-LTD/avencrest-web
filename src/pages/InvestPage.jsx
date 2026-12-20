@@ -146,7 +146,7 @@ export default function InvestPage() {
       <section className="relative flex min-h-[520px] items-end overflow-hidden bg-primary text-white lg:min-h-[620px]">
         <img
           src={heroImg}
-          alt="Avencrest modern architectural facade"
+          alt="Avencrest Integrated Limited modern architectural facade"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div

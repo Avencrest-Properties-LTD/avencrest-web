@@ -4,7 +4,7 @@ const API_BASE_URL = (
 
 /**
  * Fetches published FAQs for a specific category ('CONTACT' | 'INVESTMENT')
- * from the Avencrest backend API.
+ * from the Avencrest Integrated Limited backend API.
  */
 export async function fetchPublishedFaqs(category) {
   const query = category ? `?category=${encodeURIComponent(category)}` : '';

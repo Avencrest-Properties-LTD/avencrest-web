@@ -107,7 +107,7 @@ export default function AboutPage() {
       <section className="relative flex min-h-[520px] items-end overflow-hidden bg-primary text-white lg:min-h-[600px]">
         <img
           src={heroImg}
-          alt="Avencrest project — premium tropical residence"
+          alt="Avencrest Integrated Limited project — premium tropical residence"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -117,12 +117,12 @@ export default function AboutPage() {
 
         <Container className="relative z-10 pb-14 pt-32 lg:pb-20">
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
-            About Avencrest
+            About Avencrest Integrated Limited
           </p>
           <h1 className="max-w-2xl text-4xl font-normal leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
             Built on purpose.
             <br />
-            Defined by possibility.
+            Built on purpose. Defined by possibility.
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/80 sm:text-base">
             We connect thoughtful design with disciplined delivery to create spaces of
@@ -131,7 +131,7 @@ export default function AboutPage() {
 
           <div className="mt-8 flex flex-col gap-3.5  sm:items-start sm:gap-4">
             <Button variant="white" to="/contact" className="!rounded-none">
-              Meet Avencrest
+              Meet Avencrest Integrated Limited
             </Button>
             <Button variant="ghost-light" to="/contact" className="!rounded-none">
               Start a conversation
@@ -140,7 +140,7 @@ export default function AboutPage() {
 
           {/* Breadcrumb */}
           <p className="mt-10 text-[11px] uppercase tracking-[0.14em] text-white/50">
-            Avencrest · Architecture &amp; Development
+            Avencrest Integrated Limited · Architecture &amp; Development
           </p>
         </Container>
       </section>
@@ -184,7 +184,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 3 ── Meet Avencrest Team */}
+      {/* 3 ── Meet Avencrest Integrated Limited Team */}
       {/* <TeamShowcase /> */}
 
       {/* 4 ── Principles ("Principles that become practice.") */}

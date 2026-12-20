@@ -45,7 +45,7 @@ function ChangeView({ center, zoom }) {
 export default function ProjectLocationMap({
   coordinates = [6.4531, 3.4344],
   zoom = 14,
-  title = 'Avencrest Project',
+  title = 'Avencrest Integrated Limited Project',
   address = '',
   className = '',
 }) {
@@ -69,7 +69,7 @@ export default function ProjectLocationMap({
           <Popup className="avencrest-map-popup">
             <div className="p-1">
               <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
-                Avencrest Location
+                Avencrest Integrated Limited Location
               </span>
               <p className="mt-0.5 text-xs font-semibold text-primary">{title}</p>
               {address && (

@@ -15,7 +15,7 @@ async function fetchContentItems(path, errorMessage) {
 }
 
 /**
- * Fetches active partners managed in the Avencrest Admin Dashboard.
+ * Fetches active partners managed in the Avencrest Integrated Limited Admin Dashboard.
  */
 export function fetchActivePartners() {
   return fetchContentItems(
@@ -25,7 +25,7 @@ export function fetchActivePartners() {
 }
 
 /**
- * Fetches published testimonials managed in the Avencrest Admin Dashboard.
+ * Fetches published testimonials managed in the Avencrest Integrated Limited Admin Dashboard.
  */
 export function fetchPublishedTestimonials() {
   return fetchContentItems(

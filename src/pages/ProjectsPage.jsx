@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       <section className="relative flex min-h-[560px] items-end overflow-hidden bg-primary text-white lg:min-h-[680px]">
         <img
           src={heroImg}
-          alt="Avencrest luxury property development"
+          alt="Avencrest Integrated Limited luxury property development"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Gradients matching exact hero design */}

@@ -1,7 +1,7 @@
 import avLogo from '../../assets/images/branding/Avlogo.png';
 
 /**
- * Animated Avencrest brand-logo loader component.
+ * Animated Avencrest Integrated Limited brand-logo loader component.
  * Can be rendered as a full-screen global overlay or inline block.
  */
 export default function BuildingLoader({
@@ -73,11 +73,11 @@ export default function BuildingLoader({
             className="pointer-events-none absolute h-24 w-24 rounded-full bg-[#D7A02A]/15 blur-xl"
           />
 
-          {/* Actual Avencrest emblem with masked metallic gold shimmer */}
+          {/* Actual brand emblem with masked metallic gold shimmer */}
           <div className="av-logo-float relative h-48 w-48 sm:h-32 sm:w-40">
             <img
               src={avLogo}
-              alt="Avencrest"
+              alt="Avencrest Integrated Limited"
               className="h-full w-full object-contain drop-shadow-[0_10px_20px_rgba(0,59,49,0.18)]"
             />
             <div
@@ -92,7 +92,7 @@ export default function BuildingLoader({
 
         {/* Brand wordmark */}
         <p className="mt-3 font-display text-xs uppercase tracking-[0.28em] text-primary">
-          Avencrest
+          Avencrest Integrated Limited
         </p>
       </div>
     </div>

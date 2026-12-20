@@ -73,7 +73,7 @@ export default function ProjectDetailPage() {
           {/* Bottom Bar: Category breadcrumb + Carousel Arrows */}
           <div className="mt-14 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-white/60">
             <span className="text-[11px] uppercase tracking-wider text-white/50">
-              Avencrest / {project.badge} / {project.title}
+              Avencrest Integrated Limited / {project.badge} / {project.title}
             </span>
             <div className="flex items-center gap-2">
               <Link

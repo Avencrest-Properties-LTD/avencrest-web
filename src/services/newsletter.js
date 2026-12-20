@@ -24,7 +24,7 @@ function extractErrorMessage(payload) {
 }
 
 /**
- * Subscribes an email address to Avencrest newsletter updates.
+ * Subscribes an email address to Avencrest Integrated Limited newsletter updates.
  */
 export async function subscribeNewsletter({
   email,

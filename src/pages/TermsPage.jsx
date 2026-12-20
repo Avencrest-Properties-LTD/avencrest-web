@@ -36,8 +36,8 @@ export default function TermsPage() {
 
       <h2 id="using-avencrest">Using this website</h2>
       <p>
-        This website is operated by Avencrest Integrated Limited (&ldquo;Avencrest&rdquo;,
-        &ldquo;we&rdquo;, &ldquo;our&rdquo;). By accessing or using this site, you agree to
+        This website is operated by Avencrest Integrated Limited
+        (&ldquo;we&rdquo;, &ldquo;our&rdquo;, and &ldquo;us&rdquo;). By accessing or using this site, you agree to
         comply with these terms and all applicable Nigerian and international laws.
       </p>
       <ul>
@@ -79,8 +79,8 @@ export default function TermsPage() {
       <h2 id="intellectual-property">Intellectual property</h2>
       <p>
         All architectural drawings, visualisations, photographs, copy, brand marks, and
-        site design elements on this website are owned by or licensed to Avencrest
-        Integrated Limited. You may view and share links to our pages for personal or
+        site design elements on this website are owned by or licensed to Avencrest Integrated Limited.
+        You may view and share links to our pages for personal or
         evaluation purposes, but you may not reproduce, modify, or commercially exploit
         our materials without prior written consent.
       </p>

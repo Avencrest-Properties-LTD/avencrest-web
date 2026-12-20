@@ -18,7 +18,7 @@ import featurePlanImg from '../assets/images/properties/building plan (1).jpg';
 /* ─── Data & API Migration Note ────────────────────────────
  * NOTE: For now, works entries are statically defined below.
  * Subsequently, this dataset will be dynamically fetched from the backend API
- * (managed and published via the Avencrest Admin Portal).
+ * (managed and published via the Avencrest Integrated Limited Admin Portal).
  * See `/works.md` for API contract, schema, admin form specs, and backend integration.
  * ────────────────────────────────────────────────────────── */
 const CATEGORIES = [
@@ -99,7 +99,7 @@ export default function WorksPage() {
         <title>Our Works | Avencrest Integrated Limited</title>
         <meta
           name="description"
-          content="Explore the thinking, the craft, and the detail behind Avencrest's delivered architecture, construction, and interior spaces across Nigeria."
+          content="Explore the thinking, the craft, and the detail behind Avencrest Integrated Limited's delivered architecture, construction, and interior spaces across Nigeria."
         />
       </Helmet>
 
@@ -107,7 +107,7 @@ export default function WorksPage() {
       <section className="relative flex min-h-[560px] items-end overflow-hidden bg-primary text-white lg:min-h-[680px]">
         <img
           src={heroImg}
-          alt="Avencrest selected works and craft"
+          alt="Avencrest Integrated Limited selected works and craft"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Gradients matching exact hero design */}
@@ -213,7 +213,7 @@ export default function WorksPage() {
               <div className="overflow-hidden bg-[#002f28]/60 p-3 sm:p-4">
                 <img
                   src={featurePlanImg}
-                  alt="Avencrest architectural floor plan and resolution"
+                  alt="Avencrest Integrated Limited architectural floor plan and resolution"
                   className="aspect-[4/3] w-full object-cover"
                   loading="lazy"
                 />

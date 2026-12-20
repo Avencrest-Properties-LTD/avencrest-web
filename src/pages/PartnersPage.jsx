@@ -146,7 +146,7 @@ export default function PartnersPage() {
         <title>Our Partners | Avencrest Integrated Limited</title>
         <meta
           name="description"
-          content="Meet the collaborators who share Avencrest's commitment to thoughtful design, disciplined delivery, and enduring value. Explore partnership opportunities."
+          content="Meet the collaborators who share Avencrest Integrated Limited's commitment to thoughtful design, disciplined delivery, and enduring value. Explore partnership opportunities."
         />
       </Helmet>
 

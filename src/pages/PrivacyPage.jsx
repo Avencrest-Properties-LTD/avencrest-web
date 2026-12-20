@@ -75,8 +75,8 @@ export default function PrivacyPage() {
 
       <h2 id="sharing-and-retention">Sharing &amp; retention</h2>
       <p>
-        Your enquiry details are accessed only by authorised members of the Avencrest
-        team and trusted service providers (such as email or hosting infrastructure)
+        Your enquiry details are accessed only by authorised members of the Avencrest Integrated Limited team
+        and trusted service providers (such as email or hosting infrastructure)
         under strict confidentiality obligations. We do not sell, rent, or trade your
         personal data.
       </p>

@@ -22,7 +22,7 @@ const SERVICES = [
     eyebrow: 'ARCHITECTURAL DESIGN',
     heading: 'Spaces that start\nwith you.',
     description:
-      'At Avencrest, every architectural brief begins with listening. We study your site, your life, and your long-term ambitions before a single line is drawn.',
+      'At Avencrest Integrated Limited, every architectural brief begins with listening. We study your site, your life, and your long-term ambitions before a single line is drawn.',
     bullets: [
       'Concept design & feasibility',
       'Structural drawings & approvals',
@@ -253,7 +253,7 @@ export default function ServicesPage() {
       <section className="relative flex min-h-[560px] items-end overflow-hidden bg-primary text-white lg:min-h-[680px]">
         <img
           src={heroImg}
-          alt="Modern commercial building by Avencrest"
+          alt="Modern commercial building by Avencrest Integrated Limited"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Dark gradient overlay */}
